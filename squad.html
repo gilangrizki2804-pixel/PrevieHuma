@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Squad &amp; Researchers — HUMA Institute</title>
+  <meta name="description" content="Direktori peneliti dan anggota HUMA Institute." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F7F9FC',
+            stone: '#EDF2F7',
+            ink: '#0A0D12',
+            noir: '#111827',
+            midnight: '#0B1320',
+            muted: '#475569',
+            cobalt: '#1D4ED8',
+            cobaltdeep: '#1E3A8A',
+            azure: '#3B82F6',
+            skyaccent: '#60A5FA',
+            hairline: '#CBD5E1'
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="squad" class="bg-paper text-ink min-h-screen flex flex-col">
+
+  <div id="site-chrome-top"></div>
+
+  <main class="flex-1">
+    <section id="squad-directory" class="bg-paper border-b border-hairline py-12 sm:py-16">
+      <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
+        <div class="font-mono-editorial text-[10px] uppercase tracking-[0.16em] text-muted mb-4">
+          <a href="index.html" class="hover:text-cobalt">Beranda</a> <span class="mx-1.5">/</span> <span class="text-cobalt font-semibold">Our Squad</span>
+        </div>
+
+        <!-- Two-Column Editorial Directory Header (Brookings Experts Style) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pb-8">
+          <div class="lg:col-span-6">
+            <div class="w-10 h-[3px] bg-cobalt mb-3"></div>
+            <h1 class="font-serif-editorial text-3xl sm:text-[2.75rem] font-medium text-ink leading-tight" data-i18n="squad_title">
+              Our Squad &amp; Researchers
+            </h1>
+          </div>
+          <div class="lg:col-span-6">
+            <p class="text-sm text-muted leading-relaxed" data-i18n="squad_intro">
+              Our researchers bring together diverse disciplines, methods, and lived experiences to uncover overlooked perspectives, examine complex social realities, and transform knowledge into meaningful insight and action across Indonesia.
+            </p>
+          </div>
+        </div>
+
+        <!-- Search & Segmented Faceted Filter Row -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-6">
+          <form id="squad-search-form" class="relative w-full lg:max-w-md">
+            <input
+              type="search"
+              id="squad-search"
+              placeholder="Cari nama peneliti atau bidang kajian..."
+              class="w-full bg-white border border-hairline rounded-editorial pl-3.5 pr-10 py-2.5 text-sm text-ink placeholder:text-muted"
+            />
+            <button
+              type="submit"
+              aria-label="Cari anggota"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-cobalt transition-colors"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+            </button>
+          </form>
+
+          <div class="inline-flex flex-wrap sm:flex-nowrap items-stretch border border-hairline bg-white rounded-editorial divide-y sm:divide-y-0 sm:divide-x divide-hairline overflow-hidden">
+            <span class="px-3.5 py-2.5 font-mono-editorial text-[11px] font-semibold text-ink bg-stone flex items-center" data-i18n="squad_filter_by">
+              Filter by
+            </span>
+            <button type="button" data-open-squad-filter="theme" class="px-3.5 py-2.5 text-xs font-medium text-ink hover:bg-stone hover:text-cobalt transition-colors inline-flex items-center gap-2">
+              <svg class="w-3.5 h-3.5 text-cobalt" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+              </svg>
+              <span>Core Theme</span>
+            </button>
+            <button type="button" data-open-squad-filter="work" class="px-3.5 py-2.5 text-xs font-medium text-ink hover:bg-stone hover:text-cobalt transition-colors inline-flex items-center gap-2">
+              <svg class="w-3.5 h-3.5 text-cobalt" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              <span>Core Work</span>
+            </button>
+            <button type="button" data-open-squad-filter="role" class="px-3.5 py-2.5 text-xs font-medium text-ink hover:bg-stone hover:text-cobalt transition-colors inline-flex items-center gap-2">
+              <svg class="w-3.5 h-3.5 text-cobalt" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <span>Role</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="squad-az-bar" class="pb-8 flex flex-wrap items-center gap-x-2 gap-y-1.5 font-sans text-xs"></div>
+        <div id="squad-active-filters" class="hidden pb-8 flex flex-wrap items-center gap-2.5"></div>
+        <div id="squad-directory-list" class="space-y-10"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-chrome-bottom"></div>
+
+  <script src="data.js"></script>
+  <script src="layout.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
