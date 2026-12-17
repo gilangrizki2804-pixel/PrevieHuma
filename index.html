@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HUMA</title>
   <meta name="description" content="Huma is an intellectual hub and interdisciplinary think tank rooted in Indonesia. Knowledge Come Home." />
+  <link rel="preload" as="image" href="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/MGFVr6PmC4ytvehI/come-0MgupbGtBcq43ZLH.png" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700;800;900&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -28,25 +29,36 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261217f" />
 </head>
 <body data-page="home" class="bg-paper text-ink min-h-screen flex flex-col">
 
   <div id="site-chrome-top"></div>
 
   <main id="top" class="flex-1">
-    <!-- 1. HERO SECTION (Taller breathing room + lifted edge-to-edge KNOWLEDGE COME HOME) -->
+    <!-- 1. HERO SECTION (HUMA.institute 780px parallax + repeatable scale/slide entrance) -->
     <section
-      class="hero-parallax relative min-h-[500px] sm:min-h-[650px] lg:min-h-[745px] flex items-end pt-24 sm:pt-28 pb-16 sm:pb-24 lg:pb-32 overflow-hidden"
-      style="background-image: url('https://assets.zyrosite.com/MGFVr6PmC4ytvehI/come-0MgupbGtBcq43ZLH.png');"
+      id="hero-section"
+      class="hero-section relative bg-[#2A373A] min-h-[520px] sm:min-h-[670px] lg:min-h-[780px] flex items-end pt-24 sm:pt-28 pb-12 sm:pb-16 lg:pb-20"
     >
-      <!-- Muted low-contrast photo veil so black KNOWLEDGE & COME read cleanly without losing ice-blue HOME -->
-      <div class="hero-photo-softener pointer-events-none absolute inset-0"></div>
-      <div class="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-7 reveal-slide">
-        <h1 class="hero-display-headline select-none">
-          <span class="block text-black">KNOWLEDGE</span>
-          <span class="block text-black">COME</span>
-          <span class="block text-ice drop-shadow-[0_2px_10px_rgba(0,0,0,0.22)]">HOME</span>
+      <div class="hero-bg-clip pointer-events-none">
+        <div class="hero-parallax-layer">
+          <img
+            src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/MGFVr6PmC4ytvehI/come-0MgupbGtBcq43ZLH.png"
+            alt="Traditional wooden stilt house in Indonesia"
+            fetchpriority="high"
+            decoding="sync"
+            class="hero-bg-img"
+          />
+          <div class="hero-photo-gradient absolute inset-0"></div>
+        </div>
+      </div>
+
+      <div class="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-7">
+        <h1 class="hero-display-headline font-primary-huma font-black uppercase text-right tracking-tight leading-[0.85] text-[2.4rem] sm:text-[5rem] lg:text-[9.5rem] xl:text-[11.5rem] select-none">
+          <span class="block text-black hero-anim-scale">KNOWLEDGE</span>
+          <span class="block text-black hero-anim-slide hero-anim-delay-1">COME</span>
+          <span class="block text-ice drop-shadow-[0_2px_10px_rgba(0,0,0,0.22)] hero-anim-slide hero-anim-delay-2">HOME</span>
         </h1>
       </div>
     </section>
@@ -128,6 +140,7 @@
         muted
         loop
         playsinline
+        preload="metadata"
         poster="https://images.pexels.com/videos/7154264/pexels-photo-7154264.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200"
         class="absolute inset-0 w-full h-full object-cover pointer-events-none"
       >
@@ -153,8 +166,8 @@
 
   <div id="site-chrome-bottom"></div>
 
-  <script src="data.js"></script>
-  <script src="layout.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js?v=20261217f"></script>
+  <script src="layout.js?v=20261217f"></script>
+  <script src="app.js?v=20261217f"></script>
 </body>
 </html>

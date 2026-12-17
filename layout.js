@@ -15,8 +15,8 @@
   if (topContainer) {
     topContainer.className = 'contents';
     const initialHeaderClass = currentPage === 'home'
-      ? 'fixed top-0 left-0 right-0 z-40 huma-header-transparent transition-all duration-300'
-      : 'sticky top-0 z-40 huma-header-scrolled transition-all duration-300';
+      ? 'fixed top-0 left-0 right-0 z-40 huma-header-transparent transition-colors duration-200'
+      : 'sticky top-0 z-40 huma-header-scrolled transition-colors duration-200';
 
     const themeSubNavHtml = isPublicationView ? `
       <div id="publication-theme-nav" class="bg-white border-b border-hairline shadow-sm">
@@ -294,6 +294,9 @@
     };
     syncHeaderScroll();
     window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+    window.addEventListener('pageshow', syncHeaderScroll);
+    window.addEventListener('load', syncHeaderScroll);
+    window.addEventListener('hashchange', () => setTimeout(syncHeaderScroll, 60));
   }
 
   // About Us dropdown: supports hover AND reliable click-to-pin without disappearing on click

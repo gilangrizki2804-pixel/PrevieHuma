@@ -332,28 +332,87 @@
     `;
   }
 
+  let slideRevealObserver = null;
+  let slideResetObserver = null;
+  let heroRevealObserver = null;
+  let heroResetObserver = null;
+
   /**
-   * Scroll-reveal slide effect matching huma.institute "slide" animation.
+   * Repeatable scroll-reveal slide & Hero entrance effect (replays every time sections re-enter view).
+   * Uses dual IntersectionObserver with off-screen hysteresis margin so elements never flicker at edges.
    */
   function initScrollReveal() {
+    if (slideRevealObserver) slideRevealObserver.disconnect();
+    if (slideResetObserver) slideResetObserver.disconnect();
+    if (heroRevealObserver) heroRevealObserver.disconnect();
+    if (heroResetObserver) heroResetObserver.disconnect();
+
+    const heroSection = document.getElementById('hero-section');
     const els = document.querySelectorAll('.reveal-slide');
-    if (!els.length) return;
+
     if (!('IntersectionObserver' in window)) {
+      if (heroSection) heroSection.classList.add('hero-revealed');
       els.forEach((el) => el.classList.add('is-visible'));
       return;
     }
-    const observer = new IntersectionObserver(
+
+    if (heroSection) {
+      heroRevealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                  heroSection.classList.add('hero-revealed');
+                });
+              });
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      heroResetObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) {
+              heroSection.classList.remove('hero-revealed');
+            }
+          });
+        },
+        { threshold: 0, rootMargin: '40px 0px 40px 0px' }
+      );
+      heroRevealObserver.observe(heroSection);
+      heroResetObserver.observe(heroSection);
+    }
+
+    if (!els.length) return;
+
+    slideRevealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.01, rootMargin: '0px 0px 80px 0px' }
+      { threshold: 0.05, rootMargin: '0px 0px -16px 0px' }
     );
-    els.forEach((el) => observer.observe(el));
+
+    slideResetObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) {
+            entry.target.classList.remove('is-visible');
+          }
+        });
+      },
+      { threshold: 0, rootMargin: '56px 0px 56px 0px' }
+    );
+
+    els.forEach((el) => {
+      slideRevealObserver.observe(el);
+      slideResetObserver.observe(el);
+    });
   }
 
   /**
@@ -486,7 +545,7 @@
 
       const wrapIgTile = (item, surfaceClass, bodyHtml) => `
         <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="reveal-slide group block bg-white p-1.5 sm:p-2 rounded-[10px] border border-[#D4DCDF] hover:border-[#2C5E66] shadow-[0_2px_10px_rgba(0,0,0,0.06)] hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
-          <div class="relative aspect-[4/5] rounded-[6px] border border-black/10 ${surfaceClass} overflow-hidden p-3.5 sm:p-4 flex flex-col justify-between">
+          <div class="relative aspect-[4/5] rounded-[6px] border border-black/10 ${surfaceClass} overflow-hidden p-2.5 sm:p-4 flex flex-col justify-between">
             ${igBadge}
             ${bodyHtml}
           </div>
@@ -497,21 +556,21 @@
         if (item.kind === 'jakpost') {
           return wrapIgTile(item, 'bg-[#6D93B0]', `
             <img src="${item.thumb}" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-multiply group-hover:scale-105 transition-transform duration-500" />
-            <div class="relative z-10 pr-7 text-[13px] sm:text-[14px] font-bold text-[#141515] leading-snug">
+            <div class="relative z-10 pr-7 text-[11px] sm:text-[14px] font-bold text-[#141515] leading-snug line-clamp-3">
               ${item.kickerId}
             </div>
-            <div class="relative z-10 bg-white rounded shadow-md border border-black/5 p-3 sm:p-3.5 my-2 group-hover:shadow-lg transition-shadow">
-              <div class="text-center font-serif font-black text-sm sm:text-base tracking-tight text-black border-b border-gray-200 pb-1.5 mb-2">
+            <div class="relative z-10 bg-white rounded shadow-md border border-black/5 p-2 sm:p-3.5 my-1 sm:my-2 group-hover:shadow-lg transition-shadow overflow-hidden">
+              <div class="text-center font-serif font-black text-[11px] sm:text-base tracking-tight text-black border-b border-gray-200 pb-1 sm:pb-1.5 mb-1 sm:mb-2 truncate">
                 TheJakartaPost
               </div>
-              <div class="text-[11px] sm:text-xs font-bold text-gray-900 leading-snug">
+              <div class="text-[10px] sm:text-xs font-bold text-gray-900 leading-snug line-clamp-2 sm:line-clamp-3">
                 ${item.title}
               </div>
-              <div class="mt-1.5 text-[9.5px] text-gray-600 truncate">${item.meta}</div>
+              <div class="mt-1 sm:mt-1.5 text-[8.5px] sm:text-[9.5px] text-gray-600 truncate">${item.meta}</div>
             </div>
-            <div class="relative z-10 text-[10px] font-bold text-black flex items-center gap-1.5">
+            <div class="relative z-10 text-[9px] sm:text-[10px] font-bold text-black flex items-center gap-1 sm:gap-1.5">
               <span>HUMA di</span>
-              <span class="bg-[#D12229] text-white px-1.5 py-0.5 text-[9px] font-semibold">The Jakarta Post</span>
+              <span class="bg-[#D12229] text-white px-1 sm:px-1.5 py-0.5 text-[8px] sm:text-[9px] font-semibold truncate">The Jakarta Post</span>
             </div>
           `);
         }
@@ -519,16 +578,16 @@
         if (item.kind === 'sindikasi') {
           return wrapIgTile(item, 'bg-[#ECECEC]', `
             <img src="${item.thumb}" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-15 group-hover:scale-105 transition-transform duration-500" />
-            <div class="relative z-10 pr-7 text-[10px] font-bold uppercase tracking-[0.12em] text-[#2C5E66]">
+            <div class="relative z-10 pr-7 text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.12em] text-[#2C5E66]">
               ${item.tag}
             </div>
             <div class="relative z-10 my-auto">
-              <h3 class="text-sm sm:text-base font-extrabold text-ink leading-snug">
+              <h3 class="text-xs sm:text-base font-extrabold text-ink leading-snug line-clamp-3">
                 ${item.title}
               </h3>
-              <p class="mt-2 text-[11px] text-muted leading-relaxed">${item.speakers}</p>
+              <p class="mt-1.5 sm:mt-2 text-[9.5px] sm:text-[11px] text-muted leading-relaxed line-clamp-2 sm:line-clamp-3">${item.speakers}</p>
             </div>
-            <div class="relative z-10 text-[10px] font-bold text-[#C53030]">
+            <div class="relative z-10 text-[9px] sm:text-[10px] font-bold text-[#C53030] truncate">
               ${item.meta}
             </div>
           `);
@@ -538,16 +597,16 @@
           <img src="${item.thumb}" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-500" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/35"></div>
           <div class="relative z-10 pr-7">
-            <span class="inline-block bg-ice text-ink text-[9.5px] font-extrabold uppercase tracking-[0.1em] px-2 py-0.5 rounded-sm">
+            <span class="inline-block bg-ice text-ink text-[8.5px] sm:text-[9.5px] font-extrabold uppercase tracking-[0.1em] px-1.5 sm:px-2 py-0.5 rounded-sm">
               ${item.tag}
             </span>
-            <h3 class="mt-2.5 text-sm sm:text-base font-extrabold uppercase text-white leading-tight">
+            <h3 class="mt-2 sm:mt-2.5 text-xs sm:text-base font-extrabold uppercase text-white leading-tight line-clamp-3 sm:line-clamp-4">
               ${item.title}
             </h3>
           </div>
-          <div class="relative z-10 pt-3 border-t border-white/25 text-white">
-            <div class="text-xs font-bold text-ice">${item.speakers}</div>
-            <div class="text-[10px] text-slate-300 mt-0.5">${item.meta}</div>
+          <div class="relative z-10 pt-2 sm:pt-3 border-t border-white/25 text-white">
+            <div class="text-[10px] sm:text-xs font-bold text-ice truncate">${item.speakers}</div>
+            <div class="text-[9px] sm:text-[10px] text-slate-300 mt-0.5 truncate">${item.meta}</div>
           </div>
         `);
       }).join('');
