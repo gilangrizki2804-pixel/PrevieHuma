@@ -1,76 +1,203 @@
 /* ==========================================================================
-   HUMA Institute — Public Journal & Broadsheet
-   Theme: Blue & Black Editorial Broadsheet
+   HUMA Institute — Exact huma.institute Theme, Fonts, Parallax & Slide Effects
+   Palette:
+     - Charcoal Ink: #1A1A1A
+     - Pale Ice-Blue: #B6D7DC / #9FBDC2
+     - Sticky Header Scrolled Ice: #B6D7DC
+     - Crisp White: #FFFFFF
    ========================================================================== */
 
 :root {
-  --bg-paper: #F7F9FC;
-  --bg-stone: #EDF2F7;
-  --bg-card: #FFFFFF;
-  --ink-black: #0A0D12;
-  --ink-charcoal: #111827;
-  --ink-muted: #475569;
-  --blue-primary: #1D4ED8;
-  --blue-deep: #1E3A8A;
-  --blue-bright: #3B82F6;
-  --blue-sky: #60A5FA;
-  --blue-ice: #DBEAFE;
-  --hairline: #CBD5E1;
-  --hairline-dark: rgba(255, 255, 255, 0.14);
+  --font-primary: 'Epilogue', sans-serif;
+  --font-secondary: 'Work Sans', sans-serif;
+  --bg-page: #FFFFFF;
+  --bg-ice: #B6D7DC;
+  --bg-ice-card: #9FBDC2;
+  --bg-charcoal: #1A1A1A;
+  --ink-primary: #1A1A1A;
+  --ink-muted: #4A5558;
+  --hairline: #DCE6E8;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--bg-paper);
-    color: var(--ink-black);
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
   }
 
   body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: var(--bg-paper);
-    color: var(--ink-black);
+    font-family: var(--font-secondary);
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
+  h1, h2, h3, h4, h5, h6, .font-primary-huma {
+    font-family: var(--font-primary);
+  }
+
   ::selection {
-    background-color: var(--blue-primary);
-    color: #FFFFFF;
+    background-color: var(--bg-ice);
+    color: var(--bg-charcoal);
   }
 }
 
-.font-serif-editorial {
-  font-family: 'Newsreader', Georgia, serif;
+/* Fixed Parallax Hero matching huma.institute zIEvt6 attachment:fixed */
+.hero-parallax {
+  background-size: cover;
+  background-position: center 88%;
+  background-repeat: no-repeat;
 }
 
-.font-mono-editorial {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+@media (min-width: 1024px) {
+  .hero-parallax {
+    background-attachment: fixed;
+  }
 }
 
-/* Subtle archival dot texture for masthead */
-.archival-texture {
-  background-image: radial-gradient(rgba(10, 13, 18, 0.045) 1px, transparent 0);
-  background-size: 20px 20px;
+/* Softens harsh photographic shadows/contrast so black KNOWLEDGE & COME stay readable while preserving ice-blue HOME contrast */
+.hero-photo-softener {
+  background: linear-gradient(
+    180deg,
+    rgba(16, 22, 24, 0.34) 0%,
+    rgba(222, 234, 237, 0.24) 24%,
+    rgba(216, 230, 234, 0.34) 68%,
+    rgba(24, 32, 34, 0.18) 100%
+  );
+  backdrop-filter: contrast(0.72) brightness(1.08) saturate(0.75);
+  -webkit-backdrop-filter: contrast(0.72) brightness(1.08) saturate(0.75);
 }
 
-.archival-texture-dark {
-  background-image: radial-gradient(rgba(96, 165, 250, 0.08) 1px, transparent 0);
-  background-size: 22px 22px;
+/* Massive edge-to-edge Hero display typography flush to bottom (KNOWLEDGE / COME / HOME) */
+.hero-display-headline {
+  font-family: var(--font-primary);
+  font-weight: 900;
+  font-size: clamp(2.2rem, 13.6vw, 13.25rem);
+  line-height: 0.84;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  text-align: right;
+  margin-bottom: 0;
 }
 
-/* Editorial 2px corners */
-.rounded-editorial {
-  border-radius: 2px;
+@media (min-width: 1024px) {
+  .hero-display-headline {
+    font-size: clamp(5rem, 14.3vw, 13.25rem);
+  }
 }
 
-/* Thumbnail frame with subtle zoom on hover */
+/* Subtle angled forest photo clip matching About section on huma.institute */
+@media (min-width: 1024px) {
+  .angled-forest-frame {
+    clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+  }
+}
+
+/* Smooth slide-up reveal effect matching Zyro "slide" animation */
+.reveal-slide {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-slide.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-slide {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Header transparent -> ice-blue scroll state matching huma.institute */
+.huma-header-transparent {
+  background-color: transparent;
+  color: #FFFFFF;
+}
+
+.huma-header-transparent .nav-item-link {
+  color: #FFFFFF;
+}
+
+.huma-header-transparent .nav-item-link:hover,
+.huma-header-transparent .nav-item-link.is-active {
+  color: #B6D7DC;
+}
+
+.huma-header-scrolled {
+  background-color: rgba(182, 215, 220, 0.96);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
+  color: #000000;
+}
+
+.huma-header-scrolled .nav-item-link {
+  color: #141515;
+}
+
+.huma-header-scrolled .nav-item-link:hover,
+.huma-header-scrolled .nav-item-link.is-active {
+  color: #2C5E66;
+}
+
+.nav-item-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-item-link.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background-color: currentColor;
+}
+
+/* Header EN / ID Auto-Translation Switcher */
+.huma-header-transparent .lang-switch-wrap {
+  border-color: rgba(255, 255, 255, 0.38);
+  background-color: rgba(20, 21, 21, 0.35);
+}
+
+.huma-header-transparent .lang-btn {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.huma-header-transparent .lang-btn.is-active {
+  background-color: #B6D7DC;
+  color: #141515;
+}
+
+.huma-header-scrolled .lang-switch-wrap {
+  border-color: rgba(20, 21, 21, 0.28);
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+.huma-header-scrolled .lang-btn {
+  color: #141515;
+}
+
+.huma-header-scrolled .lang-btn.is-active {
+  background-color: #1A1A1A;
+  color: #FFFFFF;
+}
+
+/* Smooth thumbnail zoom */
 .thumb-frame {
   position: relative;
   overflow: hidden;
   border-radius: 2px;
-  background-color: var(--ink-black);
-  border: 1px solid var(--hairline);
+  background-color: var(--bg-charcoal);
 }
 
 .thumb-frame img,
@@ -79,17 +206,15 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .group:hover .thumb-frame img,
-.group:hover .thumb-frame svg,
-.thumb-frame:hover img,
-.thumb-frame:hover svg {
+.thumb-frame:hover img {
   transform: scale(1.04);
 }
 
-/* Hide scrollbars for horizontal channel bar */
+/* Hide scrollbars */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -98,32 +223,30 @@
   scrollbar-width: none;
 }
 
-/* Channel tab active indicator */
+/* Active underline on Publication Theme Sub-Nav */
 .channel-tab {
   position: relative;
   white-space: nowrap;
 }
 .channel-tab.active {
-  color: var(--blue-primary);
-  font-weight: 600;
+  color: #1A1A1A;
+  font-weight: 700;
 }
 .channel-tab.active::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -1px;
-  height: 2px;
-  background-color: var(--blue-primary);
+  bottom: 0;
+  height: 2.5px;
+  background-color: #1A1A1A;
 }
 
-/* Modal transitions */
 .modal-backdrop {
-  background-color: rgba(10, 13, 18, 0.78);
-  backdrop-filter: blur(4px);
+  background-color: rgba(20, 21, 21, 0.72);
+  backdrop-filter: blur(5px);
 }
 
-/* Line clamp utilities */
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -138,11 +261,10 @@
   overflow: hidden;
 }
 
-/* Custom focus ring */
 input:focus,
 select:focus,
 textarea:focus,
 button:focus-visible {
-  outline: 2px solid var(--blue-bright);
+  outline: 2px solid #2C5E66;
   outline-offset: 1px;
 }

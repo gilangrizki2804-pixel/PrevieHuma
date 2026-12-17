@@ -1,35 +1,28 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HUMA Institute — Public Journal &amp; Broadsheet</title>
-  <meta name="description" content="HUMA Institute is an intellectual hub and interdisciplinary think tank rooted in Indonesia. Knowledge Come Home." />
+  <title>HUMA</title>
+  <meta name="description" content="Huma is an intellectual hub and interdisciplinary think tank rooted in Indonesia. Knowledge Come Home." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700;800;900&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            paper: '#F7F9FC',
-            stone: '#EDF2F7',
-            ink: '#0A0D12',
-            noir: '#111827',
-            midnight: '#0B1320',
-            muted: '#475569',
-            cobalt: '#1D4ED8',
-            cobaltdeep: '#1E3A8A',
-            azure: '#3B82F6',
-            skyaccent: '#60A5FA',
-            hairline: '#CBD5E1'
-          },
-          fontFamily: {
-            serif: ['Newsreader', 'Georgia', 'serif'],
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace']
+            paper: '#FFFFFF',
+            stone: '#F6F9FA',
+            ice: '#B6D7DC',
+            ink: '#1A1A1A',
+            noir: '#141515',
+            midnight: '#252828',
+            muted: '#4A5558',
+            cobalt: '#2C5E66',
+            hairline: '#DCE6E8'
           }
         }
       }
@@ -42,186 +35,118 @@
   <div id="site-chrome-top"></div>
 
   <main id="top" class="flex-1">
-    <!-- ABOVE-THE-FOLD 3-COLUMN BROADSHEET GRID (50% / 25% / 25%) -->
-    <section class="border-b border-hairline bg-paper">
-      <div class="max-w-[1180px] mx-auto px-4 sm:px-6 py-8 lg:py-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0">
+    <!-- 1. HERO SECTION (Taller breathing room + lifted edge-to-edge KNOWLEDGE COME HOME) -->
+    <section
+      class="hero-parallax relative min-h-[500px] sm:min-h-[650px] lg:min-h-[745px] flex items-end pt-24 sm:pt-28 pb-16 sm:pb-24 lg:pb-32 overflow-hidden"
+      style="background-image: url('https://assets.zyrosite.com/MGFVr6PmC4ytvehI/come-0MgupbGtBcq43ZLH.png');"
+    >
+      <!-- Muted low-contrast photo veil so black KNOWLEDGE & COME read cleanly without losing ice-blue HOME -->
+      <div class="hero-photo-softener pointer-events-none absolute inset-0"></div>
+      <div class="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-7 reveal-slide">
+        <h1 class="hero-display-headline select-none">
+          <span class="block text-black">KNOWLEDGE</span>
+          <span class="block text-black">COME</span>
+          <span class="block text-ice drop-shadow-[0_2px_10px_rgba(0,0,0,0.22)]">HOME</span>
+        </h1>
+      </div>
+    </section>
 
-          <div class="lg:col-span-6 lg:pr-7 lg:border-r border-hairline">
-            <article id="lead-story-container" class="pb-7 border-b border-hairline"></article>
-            <div id="sub-leads-container" class="divide-y divide-hairline"></div>
-          </div>
-
-          <div class="lg:col-span-3 lg:px-6 lg:border-r border-hairline">
-            <div class="flex items-center justify-between pb-2.5 mb-4 border-b-2 border-ink">
-              <h2 class="font-mono-editorial text-[11px] uppercase tracking-[0.16em] font-semibold text-ink flex items-center gap-2">
-                <span class="w-2 h-2 bg-cobalt inline-block"></span>
-                <span data-i18n="col_dispatches">Terkini &amp; Analisis</span>
-              </h2>
-              <span class="font-mono-editorial text-[9.5px] uppercase tracking-[0.12em] text-muted">DISPATCH</span>
-            </div>
-            <div id="dispatches-container" class="divide-y divide-hairline"></div>
-          </div>
-
-          <div class="lg:col-span-3 lg:pl-6 flex flex-col">
-            <div class="bg-stone border border-hairline rounded-editorial p-4 flex-1 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 pb-3 mb-3.5 border-b border-hairline">
-                  <span class="bg-ink text-white font-mono-editorial text-[9.5px] uppercase tracking-[0.14em] px-2 py-0.5 rounded-editorial">VOL. 04 • NO. 2</span>
-                  <span class="border border-cobalt text-cobalt font-mono-editorial text-[9px] uppercase tracking-[0.14em] px-1.5 py-0.5 rounded-editorial font-semibold">PEER-REVIEWED</span>
+    <!-- 2. ABOUT US MANIFESTO SECTION (Dark Charcoal #1A1A1A + Angled Mountain Forest Photo) -->
+    <section id="about-us" class="bg-ink text-white py-24 sm:py-28 scroll-mt-24">
+      <div class="max-w-[1224px] mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-8 reveal-slide">
+            <div class="border border-ice/45 p-2.5">
+              <div class="bg-[#9FBDC2] text-ink p-8 sm:p-12">
+                <p class="text-lg sm:text-[1.45rem] font-normal leading-[1.65] text-ink" data-i18n="about_manifesto">
+                  Huma is an intellectual hub and interdisciplinary think tank rooted in Indonesia. We do not approach Indonesia as an object to be explained from afar. We work to build knowledge from within Indonesian realities, through perspectives, methods, and terms that remain grounded in local histories, lived experience, and social context.
+                </p>
+                <div class="mt-8 flex justify-end">
+                  <button
+                    type="button"
+                    data-open-info="about"
+                    data-i18n="btn_about_us"
+                    class="bg-[#B6D7DC] hover:bg-white text-ink border border-ink/20 px-9 py-3 rounded-full text-sm font-bold uppercase tracking-[0.06em] transition-colors shadow-sm"
+                  >
+                    ABOUT US
+                  </button>
                 </div>
-                <h2 class="font-serif-editorial text-xl font-medium text-ink mb-3" data-i18n="col_working_papers">Jurnal &amp; Working Papers</h2>
-                <div id="working-papers-container" class="divide-y divide-hairline"></div>
               </div>
-              <a
-                href="jurnal.html"
-                class="mt-4 w-full block text-center bg-ink hover:bg-cobalt text-white font-mono-editorial text-[10.5px] uppercase tracking-[0.14em] py-2.5 rounded-editorial transition-colors"
-                data-i18n="btn_monograph_index"
-              >
-                Buka Halaman Jurnal &amp; Brief →
-              </a>
             </div>
           </div>
 
+          <div class="lg:col-span-4 reveal-slide">
+            <div class="angled-forest-frame overflow-hidden aspect-[3/4] max-w-sm mx-auto shadow-2xl">
+              <img
+                src="https://images.unsplash.com/photo-1613483655434-be20de3493e1?auto=format&fit=crop&w=900&q=80"
+                alt="Green trees on mountain under white clouds during daytime"
+                loading="lazy"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- DARK CONTRAST BAND: HUMA QUARTERLY & POLICY MONOGRAPHS (BLACK & BLUE) -->
-    <section id="journal-band" class="relative overflow-hidden bg-ink text-white archival-texture-dark border-b-2 border-cobalt py-12 sm:py-16">
-      <div class="absolute inset-0 pointer-events-none opacity-20">
-        <img
-          src="https://images.pexels.com/videos/7154264/pexels-photo-7154264.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200"
-          alt=""
-          class="w-full h-full object-cover grayscale contrast-125"
-        />
-        <div class="absolute inset-0 bg-gradient-to-b from-ink via-midnight/85 to-ink"></div>
-      </div>
-      <div class="relative max-w-[1180px] mx-auto px-4 sm:px-6">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-7 mb-8 border-b border-white/15">
-          <div>
-            <div class="font-mono-editorial text-[10.5px] uppercase tracking-[0.18em] text-skyaccent flex items-center gap-2 mb-2">
-              <span class="w-2 h-2 bg-azure inline-block"></span>
-              <span>ARCHIVAL MONOGRAPHS &amp; WORKING PAPERS</span>
-            </div>
-            <h2 class="font-serif-editorial text-3xl sm:text-4xl font-normal text-white leading-tight">
-              HUMA Quarterly &amp; Policy Monographs
-            </h2>
-          </div>
-
-          <div id="monograph-filters" class="flex flex-wrap items-center gap-2 font-mono-editorial text-[10.5px] uppercase tracking-[0.12em]">
-            <button type="button" data-work-filter="all" class="work-pill px-3 py-1.5 rounded-editorial bg-cobalt text-white border border-cobalt transition-colors">All</button>
-            <button type="button" data-work-filter="Research" class="work-pill px-3 py-1.5 rounded-editorial bg-midnight text-slate-300 border border-white/20 hover:border-skyaccent hover:text-white transition-colors">Research</button>
-            <button type="button" data-work-filter="Translation" class="work-pill px-3 py-1.5 rounded-editorial bg-midnight text-slate-300 border border-white/20 hover:border-skyaccent hover:text-white transition-colors">Translation</button>
-            <button type="button" data-work-filter="MEL" class="work-pill px-3 py-1.5 rounded-editorial bg-midnight text-slate-300 border border-white/20 hover:border-skyaccent hover:text-white transition-colors">MEL</button>
-            <button type="button" data-work-filter="Technical Assistance" class="work-pill px-3 py-1.5 rounded-editorial bg-midnight text-slate-300 border border-white/20 hover:border-skyaccent hover:text-white transition-colors">Technical Assistance</button>
-          </div>
-        </div>
-
-        <div id="monographs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
-
-        <div class="mt-8 text-right">
-          <a href="jurnal.html" class="inline-flex items-center gap-2 font-mono-editorial text-[11px] uppercase tracking-[0.14em] text-skyaccent hover:text-white transition-colors">
-            Lihat Arsip Lengkap Jurnal &amp; Brief →
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXPLORE CORE THEMES DIRECTORY (LINKING TO SEPARATE PAGES) + SIDEBAR -->
-    <section class="bg-paper border-b border-hairline py-12 sm:py-16">
-      <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
-        <div class="pb-4 mb-8 border-b-2 border-ink flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-          <div>
-            <span class="font-mono-editorial text-[10.5px] uppercase tracking-[0.18em] text-cobalt font-semibold">CORE THEMES • KANAL TERPISAH</span>
-            <h2 class="font-serif-editorial text-2xl sm:text-3xl font-medium text-ink mt-1" data-i18n="section_themes_title">
-              Jelajahi Enam Domain Riset
-            </h2>
-          </div>
-          <p class="font-mono-editorial text-[10.5px] uppercase tracking-[0.14em] text-muted">
-            Six domains. All with stakes.
+    <!-- 3. OUR CORE WORKS (Pale Ice-Blue #B6D7DC + Asymmetric 2x2 Photo-Backed Cards) -->
+    <section id="core-works-section" class="bg-ice text-ink py-16 sm:py-20">
+      <div class="max-w-[1224px] mx-auto px-4 sm:px-6">
+        <div class="max-w-3xl mb-10 reveal-slide">
+          <h2 class="font-primary-huma text-4xl sm:text-5xl lg:text-[3.5rem] font-light uppercase tracking-tight text-ink" data-i18n="core_works_title">
+            OUR CORE WORKS
+          </h2>
+          <p class="mt-4 text-base sm:text-lg font-bold text-ink leading-snug" data-i18n="core_works_sub">
+            Our work does not stop at producing findings. We translate, monitor, assist, and learn. Since we believe knowledge that cannot be used is not yet complete.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <!-- Left 8 Cols: 6 Clean Theme Directory Cards pointing to their own pages -->
-          <div id="home-themes-grid" class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6 self-start"></div>
-
-          <!-- Right 4 Cols: Sticky Scholarly Sidebar -->
-          <aside class="lg:col-span-4 lg:sticky lg:top-14 self-start space-y-7">
-            <div class="bg-stone border border-hairline rounded-editorial p-5">
-              <div class="flex items-center justify-between pb-2.5 mb-4 border-b-2 border-ink">
-                <h3 class="font-mono-editorial text-[11px] uppercase tracking-[0.16em] font-semibold text-ink" data-i18n="sidebar_most_cited">
-                  Paling Banyak Dikutip
-                </h3>
-                <span class="font-mono-editorial text-[10px] text-cobalt font-semibold">TOP CITATIONS</span>
-              </div>
-              <div id="most-cited-list" class="divide-y divide-hairline"></div>
-            </div>
-
-            <div class="bg-white border-2 border-ink rounded-editorial p-5 shadow-sm">
-              <div class="font-mono-editorial text-[10px] uppercase tracking-[0.18em] text-cobalt font-semibold mb-3">
-                GAGASAN HARI INI • EPIGRAPH
-              </div>
-              <blockquote class="border-l-2 border-cobalt pl-4 font-serif-editorial italic text-xl text-ink leading-snug">
-                “Knowledge that cannot be used is not yet complete.”
-              </blockquote>
-              <p class="mt-3 text-xs text-muted leading-relaxed">
-                Huma bekerja membangun pengetahuan dari dalam realitas Indonesia — menerjemahkan riset, memantau kebijakan, dan mendampingi mitra secara kolaboratif.
-              </p>
-              <div class="mt-4 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  data-open-info="about"
-                  class="inline-flex items-center gap-1.5 font-mono-editorial text-[10.5px] uppercase tracking-[0.14em] text-cobalt hover:text-ink font-semibold transition-colors"
-                >
-                  Manifesto Lengkap →
-                </button>
-                <a
-                  href="squad.html"
-                  class="inline-flex items-center gap-1.5 font-mono-editorial text-[10.5px] uppercase tracking-[0.14em] text-ink hover:text-cobalt font-semibold transition-colors"
-                >
-                  Direktori Peneliti →
-                </a>
-              </div>
-            </div>
-
-            <div id="core-works-section" class="bg-stone border border-hairline rounded-editorial p-5">
-              <div class="pb-2.5 mb-3 border-b-2 border-ink">
-                <span class="font-mono-editorial text-[9.5px] uppercase tracking-[0.16em] text-cobalt font-semibold">PRACTICE AREAS</span>
-                <h3 class="font-serif-editorial text-xl font-medium text-ink">Our Core Works</h3>
-              </div>
-              <div id="sidebar-core-works" class="divide-y divide-hairline"></div>
-              <a
-                href="#footer-contact"
-                class="mt-4 block w-full text-center bg-cobalt hover:bg-ink text-white font-mono-editorial text-[10.5px] uppercase tracking-[0.14em] py-2.5 rounded-editorial transition-colors"
-              >
-                Ajukan Kolaborasi Riset →
-              </a>
-            </div>
-          </aside>
-        </div>
+        <div id="home-core-works-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-5"></div>
       </div>
     </section>
 
-    <!-- PUBLIC DISPATCH & INSTAGRAM ARCHIVE STRIP (@huma.institute) -->
-    <section class="bg-stone border-b border-hairline py-10">
-      <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
-        <div class="flex flex-wrap items-end justify-between gap-3 pb-3 mb-6 border-b border-hairline">
-          <div>
-            <span class="font-mono-editorial text-[10px] uppercase tracking-[0.18em] text-cobalt font-semibold">FORUM PUBLIK &amp; OPINI</span>
-            <h2 class="font-serif-editorial text-2xl font-medium text-ink mt-0.5">Jumatan Bareng Huma, SINDIKASI &amp; @huma.institute</h2>
-          </div>
-          <a
-            href="https://www.instagram.com/huma.institute/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-mono-editorial text-[10.5px] uppercase tracking-[0.14em] text-cobalt hover:text-ink font-semibold"
-          >
-            Ikuti @huma.institute ↗
-          </a>
+    <!-- 4. OUR CORE THEMES (Pale Ice-Blue #B6D7DC + Right-Aligned Title + 3x2 Dark Rounded Cards) -->
+    <section class="bg-ice text-ink pt-4 pb-20 sm:pb-24">
+      <div class="max-w-[1224px] mx-auto px-4 sm:px-6">
+        <div class="text-right mb-12 reveal-slide">
+          <h2 class="font-primary-huma text-4xl sm:text-5xl font-light uppercase tracking-tight text-ink" data-i18n="core_themes_title">
+            OUR CORE THEMES
+          </h2>
+          <p class="mt-2 text-2xl sm:text-4xl font-extrabold text-ink leading-tight" data-i18n-html="core_themes_sub">
+            Six domains.<br />All with stakes.
+          </p>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="public-forum-grid"></div>
+
+        <div id="home-themes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 5. PUBLICATIONS WITH LIVE OCEAN/BOAT BACKGROUND VIDEO (matching huma.institute zbj7IP) -->
+    <section id="publications" class="relative overflow-hidden bg-ink text-white py-20 sm:py-24">
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        poster="https://images.pexels.com/videos/7154264/pexels-photo-7154264.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200"
+        class="absolute inset-0 w-full h-full object-cover pointer-events-none"
+      >
+        <source src="https://videos.pexels.com/video-files/7154264/7154264-uhd_2560_1440_25fps.mp4" type="video/mp4" />
+      </video>
+      <div class="absolute inset-0 bg-[#0D1318]/[0.74]"></div>
+
+      <div class="relative z-10 max-w-[1224px] mx-auto px-4 sm:px-6">
+        <div id="home-publications-grid" class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12"></div>
+      </div>
+    </section>
+
+    <!-- 6. OUR INSTAGRAM (Pure White #FFFFFF + Centered Heading + Framed 4x2 Instagram Grid) -->
+    <section class="bg-white py-16 sm:py-20">
+      <div class="max-w-[1224px] mx-auto px-4 sm:px-6">
+        <h2 class="font-primary-huma text-4xl sm:text-5xl font-bold text-center text-ink mb-10 reveal-slide" data-i18n="our_instagram">
+          Our Instagram
+        </h2>
+        <div id="public-forum-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-[1080px] mx-auto"></div>
       </div>
     </section>
   </main>
